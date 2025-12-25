@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JusKu - Jus Segar Alami</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f9f9f9;overflow-x:hidden}
+
+/* Animation */
+.fade-up{opacity:0;transform:translateY(30px);animation:fadeUp 1s forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* Navbar */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(46,204,113,.85);
+  backdrop-filter:blur(8px);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+header h1{color:#fff}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:bold;position:relative}
+
+.cart-badge{
+  background:red;color:#fff;border-radius:50%;
+  font-size:12px;padding:3px 7px;
+  position:absolute;top:-8px;right:-12px
+}
+
+.hamburger{display:none;font-size:26px;color:white;cursor:pointer}
+@media(max-width:768px){
+  nav{
+    position:absolute;top:60px;right:0;
+    background:rgba(46,204,113,.95);
+    flex-direction:column;
+    width:200px;display:none;padding:15px
+  }
+  nav.active{display:flex}
+  .hamburger{display:block}
+}
+
+section{padding:70px 30px}
+
+/* Hero */
+.hero{text-align:center;background:#eafff3}
+/* ===== ULTRA PREMIUM HERO ===== */
+.hero-ultra{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+.hero-wrapper{
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+  transition:background-image 1s ease, transform 6s linear;
+}
+
+.hero-wrapper.zoom{
+  transform:scale(1.08);
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    rgba(0,0,0,.45),
+    rgba(0,0,0,.75)
+  );
+}
+
+.hero-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  max-width:700px;
+  z-index:2;
+}
+
+.hero-content h1{
+  font-size:clamp(36px,6vw,64px);
+  letter-spacing:1px;
+  margin-bottom:15px;
+  animation:fadeUp 1s ease;
+}
+
+.hero-content p{
+  font-size:clamp(16px,2vw,20px);
+  opacity:.9;
+  margin-bottom:30px;
+}
+
+.hero-btn{
+  padding:16px 34px;
+  border-radius:40px;
+  background:#2ecc71;
+  border:none;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.hero-btn:hover{
+  background:#25D366;
+  transform:scale(1.08);
+}
+
+/* Progress bar */
+.hero-progress{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:rgba(255,255,255,.2);
+  z-index:3;
+}
+
+.hero-progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:#2ecc71;
+}
+
+/* Thumbnails */
+.hero-thumbs{
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  gap:10px;
+  z-index:4;
+}
+
+.hero-thumbs img{
+  width:60px;
+  height:40px;
+  object-fit:cover;
+  border-radius:6px;
+  opacity:.5;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:.3s;
+}
+
+.hero-thumbs img.active{
+  opacity:1;
+  border-color:#2ecc71;
+}
+
+.slider img{
+  width:100%;max-width:500px;
+  border-radius:12px;
+  transition:opacity .6s
+}
+
+/* Product */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px
+}
+.card{
+  background:#fff;padding:15px;border-radius:12px;
+  text-align:center;
+  box-shadow:0 6px 15px rgba(0,0,0,.1);
+  transition:.3s
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 12px 25px rgba(0,0,0,.15)
+}
+.card img{
+  width:100%;height:160px;
+  object-fit:cover;border-radius:10px
+}
+.card button{
+  margin-top:10px;padding:10px 18px;
+  background:#2ecc71;border:none;
+  color:#fff;border-radius:6px;
+  cursor:pointer;font-weight:bold
+}
+
+/* Cart */
+.cart{
+  background:#fff;padding:20px;border-radius:12px;
+  max-width:500px;margin:auto;
+  box-shadow:0 6px 15px rgba(0,0,0,.1)
+}
+.cart-item{
+  display:flex;justify-content:space-between;
+  margin-bottom:12px
+}
+.cart-item button{padding:4px 8px}
+
+.checkout input,.checkout textarea{
+  width:100%;padding:10px;margin-top:10px;
+  border-radius:6px;border:1px solid #ccc
+}
+
+.order-btn{
+  width:100%;padding:14px;margin-top:15px;
+  background:#25D366;color:#fff;
+  border:none;border-radius:6px;
+  font-size:16px;font-weight:bold;
+  cursor:pointer
+}
+
+/* Contact */
+.contact-section{
+  text-align:center
+}
+.contact-address{
+  margin-top:10px;
+  font-size:15px;
+  color:#555;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto
+}
+.contact-icons{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  font-size:40px;
+  margin-top:20px
+}
+.contact-icons a{
+  color:#2ecc71;
+  transition:.3s
+}
+.contact-icons a:hover{
+  transform:scale(1.2);
+  color:#25D366
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:-60px;right:20px;
+  background:#2ecc71;color:white;
+  padding:12px 20px;border-radius:6px;
+  transition:.4s
+}
+.toast.show{bottom:20px}
+
+/* Footer */
+footer{
+  background:#2ecc71;color:white;
+  text-align:center;padding:30px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>JusKu</h1>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <nav id="navMenu">
+    <a href="#home">Home</a>
+    <a href="#product">Product</a>
+    <a href="#pricing">Keranjang <span id="cartCount" class="cart-badge">0</span></a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<section id="home" class="hero-ultra">
+  <div class="hero-wrapper" id="heroWrapper">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc"></p>
+      <button class="hero-btn">Lihat Menu</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="hero-progress">
+      <span id="progressBar"></span>
+    </div>
+
+    <!-- Thumbnails -->
+    <div class="hero-thumbs" id="heroThumbs"></div>
+  </div>
+</section>
+
+
+
+<section id="product" class="fade-up">
+  <h2>Menu Jus</h2><br>
+  <div class="products">
+    <div class="card" id="produk-mangga">
+      <img src="images/mangga.png">
+      <h3>Jus Mangga</h3>
+      <p>Rp15.000</p>
+      <button onclick="addToCart('Jus Mangga',15000)">Tambah</button>
+    </div>
+    <div class="card" id="produk-alpukat">
+      <img src="images/alpukat.png">
+      <h3>Jus Alpukat</h3>
+      <p>Rp18.000</p>
+      <button onclick="addToCart('Jus Alpukat',18000)">Tambah</button>
+    </div>
+    <div class="card" id="produk-pink1">
+      <img src="images/pink1.png">
+      <h3>Jus Jeruk</h3>
+      <p>Rp12.000</p>
+      <button onclick="addToCart('Jus Jeruk',12000)">Tambah</button>
+    </div>
+    <div class="card" id="produk-stroberi">
+  <img src="images/stroberi.png">
+  <h3>Jus Stroberi</h3>
+  <p>Rp16.000</p>
+  <button onclick="addToCart('Jus Stroberi',16000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-nanas">
+  <img src="images/nanas.png">
+  <h3>Jus Nanas</h3>
+  <p>Rp14.000</p>
+  <button onclick="addToCart('Jus Nanas',14000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-apel">
+  <img src="images/apel.png">
+  <h3>Jus Apel</h3>
+  <p>Rp15.000</p>
+  <button onclick="addToCart('Jus Apel',15000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-semangka">
+  <img src="images/semangka.png">
+  <h3>Jus Semangka</h3>
+  <p>Rp13.000</p>
+  <button onclick="addToCart('Jus Semangka',13000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-buahnaga">
+  <img src="images/buahnaga.png">
+  <h3>Jus Buah Naga</h3>
+  <p>Rp17.000</p>
+  <button onclick="addToCart('Jus Buah Naga',17000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-melon">
+  <img src="images/melon.png">
+  <h3>Jus Melon</h3>
+  <p>Rp13.000</p>
+  <button onclick="addToCart('Jus Melon',13000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-jambubiji">
+  <img src="images/jambubiji.png">
+  <h3>Jus Jambu</h3>
+  <p>Rp14.000</p>
+  <button onclick="addToCart('Jus Jambu',14000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-pisang">
+  <img src="images/pisang.png">
+  <h3>Jus Pisang</h3>
+  <p>Rp15.000</p>
+  <button onclick="addToCart('Jus Pisang',15000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-leci">
+  <img src="images/leci.png">
+  <h3>Jus Leci</h3>
+  <p>Rp18.000</p>
+  <button onclick="addToCart('Jus Leci',18000)">Tambah</button>
+</div>
+
+<div class="card" id="produk-mix">
+  <img src="images/mix.png">
+  <h3>Jus Mix Buah</h3>
+  <p>Rp20.000</p>
+  <button onclick="addToCart('Jus Mix Buah',20000)">Tambah</button>
+</div>
+
+  </div>
+</section>
+
+<section id="pricing" class="fade-up">
+  <h2>Keranjang & Checkout</h2><br>
+  <div class="cart" id="cart"></div>
+
+  <div class="checkout">
+    <input type="text" id="customerName" placeholder="Nama Lengkap">
+    <textarea id="customerAddress" rows="3" placeholder="Alamat Lengkap"></textarea>
+  </div>
+
+  <button class="order-btn" onclick="orderWhatsApp()">
+    CheckOut
+  </button>
+</section>
+
+
+<section id="contact" class="fade-up contact-section">
+  <h2>Contact Us</h2>
+  <p class="contact-address">
+    Alamat : jl.kebon 200 Rt 03/Rw 07 kelurahan tegalalur, kecamatan Kalideres, Provinsi DKI Jakarta
+  </p>
+
+  <div class="contact-icons">
+    <a href="https://wa.me/62881012713528" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://instagram.com/jusku_12" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+</section>
+<footer>© 2025 JusKu</footer>
+
+<div class="toast" id="toast">Produk ditambahkan ke keranjang</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("active")
+}
+
+const slides = [
+  {
+    img:"images/mangga.png",
+    title:"Jus Mangga Premium",
+    desc:"Manis alami • Segar • Favorit pelanggan",
+    target:"produk-mangga"
+  },
+  {
+    img:"images/alpukat.png",
+    title:"Jus Alpukat Creamy",
+    desc:"Lembut • Kaya nutrisi • Mengenyangkan",
+    target:"produk-alpukat"
+  },
+  {
+    img:"images/stroberi.png",
+    title:"Jus Stroberi Fresh",
+    desc:"Asam manis alami • Anti oksidan",
+    target:"produk-stroberi"
+  },
+  {
+    img:"images/nanas.png",
+    title:"Jus Nanas Segar",
+    desc:"Segar • Detox alami",
+    target:"produk-nanas"
+  },
+  {
+    img:"images/apel.png",
+    title:"Jus Apel Murni",
+    desc:"Renyah • Tanpa gula tambahan",
+    target:"produk-apel"
+  }
+];
+
+let i=0;
+const hero=document.getElementById("heroWrapper");
+const title=document.getElementById("heroTitle");
+const desc=document.getElementById("heroDesc");
+const progress=document.getElementById("progressBar");
+const thumbs=document.getElementById("heroThumbs");
+const btn=document.querySelector(".hero-btn");
+
+slides.forEach((s,idx)=>{
+  const img=document.createElement("img");
+  img.src=s.img;
+  img.onclick=()=>setSlide(idx);
+  thumbs.appendChild(img);
+});
+
+function setSlide(index){
+  i=index;
+  hero.style.backgroundImage=`url('${slides[i].img}')`;
+  hero.dataset.target=slides[i].target;
+  title.innerText=slides[i].title;
+  desc.innerText=slides[i].desc;
+  hero.classList.remove("zoom");
+  void hero.offsetWidth;
+  hero.classList.add("zoom");
+  progress.style.width="0";
+
+  [...thumbs.children].forEach(t=>t.classList.remove("active"));
+  thumbs.children[i].classList.add("active");
+}
+
+setSlide(0);
+
+setInterval(()=>{
+  setSlide((i+1)%slides.length);
+},5000);
+
+setInterval(()=>{
+  progress.style.width="100%";
+  progress.style.transition="width 5s linear";
+},10);
+
+// klik hero → produk
+hero.onclick=()=>{
+  document.getElementById(hero.dataset.target)
+    ?.scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+btn.onclick=e=>{
+  e.stopPropagation();
+  hero.onclick();
+};
+
+
+let cart=JSON.parse(localStorage.getItem("cart"))||{}
+function saveCart(){localStorage.setItem("cart",JSON.stringify(cart))}
+
+function showToast(){
+  const t=document.getElementById("toast")
+  t.classList.add("show")
+  setTimeout(()=>t.classList.remove("show"),2000)
+}
+
+function addToCart(name,price){
+  if(!cart[name])cart[name]={price,qty:0}
+  cart[name].qty++
+  saveCart()
+  renderCart()
+  showToast()
+}
+
+function changeQty(name,delta){
+  cart[name].qty+=delta
+  if(cart[name].qty<=0)delete cart[name]
+  saveCart()
+  renderCart()
+}
+
+function renderCart(){
+  const c=document.getElementById("cart")
+  const b=document.getElementById("cartCount")
+  c.innerHTML=""
+  let total=0,count=0
+  for(let i in cart){
+    total+=cart[i].price*cart[i].qty
+    count+=cart[i].qty
+    c.innerHTML+=`
+      <div class="cart-item">
+        <span>${i} (${cart[i].qty})</span>
+        <span>
+          <button onclick="changeQty('${i}',-1)">-</button>
+          <button onclick="changeQty('${i}',1)">+</button>
+        </span>
+      </div>`
+  }
+  b.innerText=count
+  c.innerHTML+=`<strong>Total: Rp${total.toLocaleString()}</strong>`
+}
+
+function orderWhatsApp(){
+  const name=document.getElementById("customerName").value.trim()
+  const address=document.getElementById("customerAddress").value.trim()
+  if(!name||!address)return alert("Nama dan alamat wajib diisi!")
+  if(!Object.keys(cart).length)return alert("Keranjang kosong!")
+
+  let msg=`Halo JusKu,%0A%0ANama: ${name}%0AAlamat: ${address}%0A%0APesanan:%0A`
+  let total=0
+  for(let i in cart){
+    msg+=`- ${i} x${cart[i].qty}%0A`
+    total+=cart[i].price*cart[i].qty
+  }
+  msg+=`%0ATotal: Rp${total.toLocaleString()}`
+  window.open("https://wa.me/62881012713528?text="+msg)
+}
+
+renderCart()
+</script>
+
+</body>
+</html>
